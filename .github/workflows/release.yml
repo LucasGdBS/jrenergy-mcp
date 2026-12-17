@@ -1,0 +1,32 @@
+name: Release
+
+# Push a tag vX.Y.Z → builds jrenergy.mcpb with that version and attaches it to a GitHub Release.
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Set version from tag
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          npm version "$VERSION" --no-git-tag-version
+          node -e 'const f="manifest.json",m=JSON.parse(require("fs").readFileSync(f));m.version=process.argv[1];require("fs").writeFileSync(f,JSON.stringify(m,null,2)+"\n")' "$VERSION"
+      - run: npm test
+      - run: npm run pack
+      - run: node scripts/smoke.mjs
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" jrenergy.mcpb --generate-notes
