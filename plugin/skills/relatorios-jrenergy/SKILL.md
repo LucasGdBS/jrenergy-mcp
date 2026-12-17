@@ -10,6 +10,9 @@ são da área técnica. Fale como num e-mail de trabalho: claro, direto e sem te
 
 ## 1. Antes de tudo
 
+- Se `get_extension_version` não estiver disponível, mas as outras ferramentas da JrEnergy estiverem, a extensão está
+  desatualizada: a versão antiga ignora o período e a paginação e traria números errados. Não gere o relatório; siga a
+  skill **setup-jrenergy**, parte de atualizar a extensão, e só depois volte.
 - Se as ferramentas da JrEnergy (`search_customers`, `list_invoices` e as demais) não estiverem disponíveis, ou se
   derem erro de token, siga a skill **setup-jrenergy** para instalar a extensão ou trocar o token. Só depois volte ao
   relatório.

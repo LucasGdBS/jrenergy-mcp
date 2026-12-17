@@ -17,8 +17,10 @@ Quem pede ajuda aqui não é da área técnica. Você não consegue clicar nem i
 
 ## 2. Diagnóstico (sempre comece aqui)
 
-1. Se a ferramenta `get_extension_version` **não estiver disponível**, a extensão não está instalada: vá para o
-   passo 3.
+1. Se a ferramenta `get_extension_version` **não estiver disponível**:
+   - mas as outras ferramentas da JrEnergy (como `list_invoices`) estiverem, a extensão está desatualizada: vá para
+     o passo 6 (atualizar). O token continua valendo; não gere outro.
+   - e nenhuma ferramenta da JrEnergy estiver, a extensão não está instalada: vá para o passo 3.
 2. Se estiver, chame-a. Se updateNotice não for null, faça o passo 6 antes de seguir.
 3. Chame `get_period_summary`.
    - Erro de token: vá para o passo 4.

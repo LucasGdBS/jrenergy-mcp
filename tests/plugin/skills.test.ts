@@ -26,6 +26,14 @@ describe("plugin", () => {
     expect(cited.filter((c) => !tools.includes(c.split(": ")[1]))).toEqual([])
   })
 
+  // An older extension lacks get_extension_version and silently drops from/to/offset: both skills must catch it.
+  it("both skills detect an outdated extension before using it", () => {
+    for (const skill of ["relatorios-jrenergy", "setup-jrenergy"]) {
+      const text = readFileSync(join(SKILLS, skill, "SKILL.md"), "utf8")
+      expect(text, skill).toMatch(/`get_extension_version`[^\n]*(?:\n[^\n#]+)*desatualizada/)
+    }
+  })
+
   it("marketplace points at the plugin", () => {
     const market = readJson(".claude-plugin/marketplace.json")
     const plugin = readJson("plugin/.claude-plugin/plugin.json")
