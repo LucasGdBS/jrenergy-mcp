@@ -1,0 +1,32 @@
+name: PR rules
+
+# Separate from ci.yml so editing the title doesn't rerun the checks.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened]
+
+jobs:
+  main:
+    name: PR rules (main)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Only develop can be merged into main
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          if [ "$HEAD_REF" != "develop" ]; then
+            echo "::error::PRs into main must come from develop (got '$HEAD_REF')."
+            exit 1
+          fi
+
+      # release.yml reads the bump from this prefix.
+      - name: Title starts with [Patch], [Minor] or [Major]
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if ! echo "$TITLE" | grep -qiE '^\[(patch|minor|major)\]'; then
+            echo "::error::PR title must start with [Patch], [Minor] or [Major], e.g. '[Minor] release: invoice tools'."
+            exit 1
+          fi
