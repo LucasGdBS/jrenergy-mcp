@@ -12,8 +12,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint",
     "test": "vitest run",
-    "pack": "npm run build && mcpb pack . jrenergy.mcpb",
-    "pack:dev": "node scripts/build.mjs https://jrenergy-dev.vercel.app && mcpb pack . jrenergy-dev.mcpb"
+    "pack": "npm run build && mcpb pack . jrenergy.mcpb"
   },
   "devDependencies": {
     "@anthropic-ai/mcpb": "^2.1.2",

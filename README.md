@@ -37,17 +37,17 @@ para a mesma tela; o token continua salvo.
 
 ```bash
 npm i
-npm run build
+API_URL=http://localhost:3000 npm run build
 # com a app JrEnergy rodando em localhost:3000 e um token gerado na aba MCP:
-JRENERGY_API_URL=http://localhost:3000 JRENERGY_TOKEN=jre_... npx @modelcontextprotocol/inspector node server/index.js
+JRENERGY_TOKEN=jre_... npx @modelcontextprotocol/inspector node server/index.js
 ```
 
 - `npm test` — testes (Vitest)
-- `npm run pack` — gera `jrenergy.mcpb` (aponta pra produção)
-- `npm run pack:dev` — gera `jrenergy-dev.mcpb` apontando pro `jrenergy-dev.vercel.app`, pra testar sem
-  release. Pra outra URL: `node scripts/build.mjs http://localhost:3000 && npx mcpb pack . jrenergy-dev.mcpb`.
-  O CI também anexa esse arquivo em todo PR (aba Actions → run → Artifacts `jrenergy-dev-mcpb`).
-  Instalar por cima da versão de produção substitui ela (mesmo nome); reinstale a da Release depois.
+- `API_URL=<url> npm run pack` — gera `jrenergy.mcpb` apontando pra essa URL (ex.: `http://localhost:3000`).
+  Sem `API_URL` o build falha. No GitHub a URL vem da variável `API_URL` dos Environments: `production`
+  (`https://www.jrenergy.app`, usada pela Release) e `development` (`https://jrenergy-dev.vercel.app`).
+- Pra testar sem release: todo PR gera um `.mcpb` apontando pro dev (aba Actions → run → Artifacts
+  `jrenergy-dev-mcpb`). Ele tem o mesmo nome da extensão de produção e a substitui ao instalar.
 - Fluxo: branches de feature saem da `develop` e voltam por PR. Só a `develop` entra na `main`, e o título do PR
   `develop → main` precisa começar com `[Patch]`, `[Minor]` ou `[Major]`.
 - Release: o merge na `main` cria a tag `vX.Y.Z` (bump pelo prefixo do título do PR) e publica o `jrenergy.mcpb`
