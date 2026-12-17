@@ -8,6 +8,10 @@ export type ToolContext = {
   api: Api
   /** Wraps an API call so the update notice (if any) is appended to the result. */
   withNotice: (p: Promise<ToolResult>) => Promise<ToolResult>
+  /** Update notice text, or null when up to date (or GitHub has not answered yet). */
+  getNotice: () => string | null
+  /** Extension version from the build (`0.0.0` in local builds). */
+  version: string
 }
 
 export const yearMonth = z

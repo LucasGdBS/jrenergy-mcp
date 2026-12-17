@@ -4,6 +4,6 @@ import { registerTools } from "./tools/index.js"
 
 export function createServer(version: string, api: Api, getNotice: () => string | null): McpServer {
   const server = new McpServer({ name: "jrenergy", version })
-  registerTools(server, api, getNotice)
+  registerTools(server, api, getNotice, version)
   return server
 }

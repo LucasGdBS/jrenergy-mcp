@@ -5,7 +5,7 @@ geração das usinas, dados e saldo de créditos dos clientes. **Somente leitura
 
 ## Ferramentas
 
-Todas são somente leitura e chamam os endpoints `/api/mcp/*` da app com o token do admin.
+Todas são somente leitura e, exceto `get_extension_version`, chamam os endpoints `/api/mcp/*` da app com o token do admin.
 
 | Tool | Para quê | Parâmetros | Endpoint |
 | --- | --- | --- | --- |
@@ -15,6 +15,7 @@ Todas são somente leitura e chamam os endpoints `/api/mcp/*` da app com o token
 | `get_plant_generation` | kWh injetados por usina, mês a mês, e o total | `from`, `to` (AAAA-MM), `plantId` | `GET /api/mcp/generation` |
 | `get_period_summary` | Faturamento emitido e recebido (receita da JrEnergy), kWh gerados e consumidos, faturas por status | `from`, `to` | `GET /api/mcp/summary` |
 | `get_customer_credit_balance` | Saldo de créditos (kWh) por contrato, mês a mês | `customerId`, `from`, `to` | `GET /api/mcp/customers/{id}/credit-balance` |
+| `get_extension_version` | Versão instalada e aviso de versão nova; funciona sem token (diagnóstico) | — | nenhum |
 
 Período padrão: últimos 12 meses até o mês atual (exceto `list_invoices`, que sem período não filtra por data).
 Listas têm no máximo 50 linhas (`total` e `omitted` dizem quantas existem e quantas ficaram de fora); em `list_invoices`,

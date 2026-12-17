@@ -12,12 +12,13 @@ const NAMES = [
   "get_plant_generation",
   "get_period_summary",
   "get_customer_credit_balance",
+  "get_extension_version",
 ]
 
-async function connect(notice: string | null = null) {
+async function connect(notice: string | null = null, version = "1.2.3") {
   const api: Api = { get: vi.fn().mockResolvedValue({ content: [{ type: "text", text: "{}" }] }) }
   const server = new McpServer({ name: "t", version: "0" })
-  registerTools(server, api, () => notice)
+  registerTools(server, api, () => notice, version)
   const [a, b] = InMemoryTransport.createLinkedPair()
   const client = new Client({ name: "c", version: "0" })
   await Promise.all([server.connect(a), client.connect(b)])
@@ -25,7 +26,7 @@ async function connect(notice: string | null = null) {
 }
 
 describe("tools", () => {
-  it("lists the 6 read-only tools", async () => {
+  it("lists the 7 read-only tools", async () => {
     const { client } = await connect()
     const { tools } = await client.listTools()
     expect(tools.map((t) => t.name).sort()).toEqual([...NAMES].sort())
@@ -66,6 +67,23 @@ describe("tools", () => {
     for (const args of [{ offset: -1 }, { offset: 1.5 }, { from: "2026-13" }])
       expect((await client.callTool({ name: "list_invoices", arguments: args })).isError).toBe(true)
     expect(api.get).not.toHaveBeenCalled()
+  })
+
+  it("get_extension_version answers without the API", async () => {
+    const { api, client } = await connect("⚠️ nova")
+    const res = await client.callTool({ name: "get_extension_version", arguments: {} })
+    expect(JSON.parse((res.content as { text: string }[])[0].text)).toEqual({ version: "1.2.3", updateNotice: "⚠️ nova" })
+    expect(api.get).not.toHaveBeenCalled()
+  })
+
+  it("get_extension_version flags a local build", async () => {
+    const { client } = await connect(null, "0.0.0")
+    const res = await client.callTool({ name: "get_extension_version", arguments: {} })
+    expect(JSON.parse((res.content as { text: string }[])[0].text)).toEqual({
+      version: "0.0.0",
+      updateNotice: null,
+      note: "versão de desenvolvimento",
+    })
   })
 
   it("appends the update notice to every result", async () => {
