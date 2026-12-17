@@ -1,9 +1,10 @@
 name: Release
 
 # Push a tag vX.Y.Z → builds jrenergy.mcpb with that version and attaches it to a GitHub Release.
+# Only plain X.Y.Z tags: a prerelease tag would become "latest" and break the update notice.
 on:
   push:
-    tags: ["v*.*.*"]
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
 
 permissions:
   contents: write
@@ -21,9 +22,12 @@ jobs:
       - name: Set version from tag
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
-          npm version "$VERSION" --no-git-tag-version
+          npm version "$VERSION" --no-git-tag-version --allow-same-version
           node -e 'const f="manifest.json",m=JSON.parse(require("fs").readFileSync(f));m.version=process.argv[1];require("fs").writeFileSync(f,JSON.stringify(m,null,2)+"\n")' "$VERSION"
+      - run: npm run lint
+      - run: npm run typecheck
       - run: npm test
+      - run: npx mcpb validate manifest.json
       - run: npm run pack
       - run: node scripts/smoke.mjs
       - name: Publish release

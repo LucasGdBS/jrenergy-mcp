@@ -16,7 +16,8 @@ export function createApi(opts: { baseUrl: string; token: string; fetch?: typeof
   const doFetch = opts.fetch ?? fetch
   return {
     async get(path, params = {}) {
-      if (!opts.token) return text(TOKEN_ERROR, true)
+      // A pasted token with smart quotes/invisible chars would make fetch throw before any request.
+      if (!/^[\x21-\x7E]+$/.test(opts.token)) return text(TOKEN_ERROR, true)
 
       const qs = new URLSearchParams()
       for (const [k, v] of Object.entries(params)) if (v !== undefined) qs.set(k, String(v))

@@ -26,6 +26,15 @@ describe("createApi", () => {
     expect(fetch2).not.toHaveBeenCalled()
   })
 
+  it("token with characters a header can't carry → token message, no request", async () => {
+    for (const token of ["jre_aç", "jre_a\u2028b", "“jre_a”", "jre_a b"]) {
+      const fetch = vi.fn()
+      const res = await createApi({ baseUrl: "https://x", token, fetch }).get("/a")
+      expect(res.content[0].text, token).toContain("Token inválido")
+      expect(fetch).not.toHaveBeenCalled()
+    }
+  })
+
   it("400/404 → the server's pt-BR error", async () => {
     const fetch = vi.fn().mockResolvedValue(json(400, { error: "Período inválido: início depois do fim" }))
     const res = await createApi({ baseUrl: "https://x", token: "t", fetch }).get("/a")
