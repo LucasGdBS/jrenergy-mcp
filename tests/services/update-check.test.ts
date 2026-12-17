@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest"
-import { checkForUpdate, isNewer } from "./update-check.js"
+import { checkForUpdate, isNewer } from "../../src/services/update-check.js"
 
 const res = (status: number, body: unknown) => new Response(JSON.stringify(body), { status })
 

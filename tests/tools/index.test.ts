@@ -2,8 +2,8 @@ import { describe, expect, it, vi } from "vitest"
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 import { Client } from "@modelcontextprotocol/sdk/client/index.js"
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js"
-import { registerTools } from "./tools.js"
-import type { Api } from "./api.js"
+import { registerTools } from "../../src/tools/index.js"
+import type { Api } from "../../src/services/jrenergy-api.js"
 
 const NAMES = [
   "search_customers",
