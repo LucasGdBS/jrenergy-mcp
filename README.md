@@ -43,7 +43,11 @@ JRENERGY_API_URL=http://localhost:3000 JRENERGY_TOKEN=jre_... npx @modelcontextp
 ```
 
 - `npm test` — testes (Vitest)
-- `npm run pack` — gera `jrenergy.mcpb`
+- `npm run pack` — gera `jrenergy.mcpb` (aponta pra produção)
+- `npm run pack:dev` — gera `jrenergy-dev.mcpb` apontando pro `jrenergy-dev.vercel.app`, pra testar sem
+  release. Pra outra URL: `node scripts/build.mjs http://localhost:3000 && npx mcpb pack . jrenergy-dev.mcpb`.
+  O CI também anexa esse arquivo em todo PR (aba Actions → run → Artifacts `jrenergy-dev-mcpb`).
+  Instalar por cima da versão de produção substitui ela (mesmo nome); reinstale a da Release depois.
 - Fluxo: branches de feature saem da `develop` e voltam por PR. Só a `develop` entra na `main`, e o título do PR
   `develop → main` precisa começar com `[Patch]`, `[Minor]` ou `[Major]`.
 - Release: o merge na `main` cria a tag `vX.Y.Z` (bump pelo prefixo do título do PR) e publica o `jrenergy.mcpb`

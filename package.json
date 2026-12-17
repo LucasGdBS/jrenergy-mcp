@@ -8,11 +8,12 @@
     "node": ">=24"
   },
   "scripts": {
-    "build": "esbuild src/index.ts --bundle --platform=node --target=node24 --format=esm --outfile=server/index.js --define:__VERSION__=\\\"$npm_package_version\\\"",
+    "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint",
     "test": "vitest run",
-    "pack": "npm run build && mcpb pack . jrenergy.mcpb"
+    "pack": "npm run build && mcpb pack . jrenergy.mcpb",
+    "pack:dev": "node scripts/build.mjs https://jrenergy-dev.vercel.app && mcpb pack . jrenergy-dev.mcpb"
   },
   "devDependencies": {
     "@anthropic-ai/mcpb": "^2.1.2",
