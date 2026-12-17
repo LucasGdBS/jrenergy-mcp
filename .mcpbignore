@@ -1,6 +1,6 @@
 src/
 node_modules/
-*.test.ts
+tests/
 .github/
 coverage/
 scripts/
@@ -9,3 +9,7 @@ tsconfig.json
 eslint.config.js
 package-lock.json
 .superpowers/
+CLAUDE.md
+plugin/
+.claude-plugin/
+docs/

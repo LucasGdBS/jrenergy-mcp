@@ -1,0 +1,11 @@
+{
+  "name": "jrenergy",
+  "owner": { "name": "JrEnergy" },
+  "plugins": [
+    {
+      "name": "jrenergy-relatorios",
+      "source": "./plugin",
+      "description": "Relatórios de auditoria da JrEnergy em Excel"
+    }
+  ]
+}
