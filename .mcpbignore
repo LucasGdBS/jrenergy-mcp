@@ -9,3 +9,4 @@ tsconfig.json
 eslint.config.js
 package-lock.json
 .superpowers/
+CLAUDE.md
