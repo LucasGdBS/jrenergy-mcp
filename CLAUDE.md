@@ -29,7 +29,7 @@ Extensão do Claude Desktop (`.mcpb`) com um servidor MCP stdio, **somente leitu
 2. Adicionar em `TOOLS` (`src/tools/index.ts`).
 3. Atualizar junto: `NAMES` e o teste de endpoint em `tests/tools/index.test.ts`, `EXPECTED_TOOLS` em
    `scripts/smoke.mjs`, a lista `tools` do `manifest.json`, a tabela de ferramentas do `README.md` e as skills em
-   `plugin/skills/` que citam a tool.
+   `plugin/skills/` que citam a tool (se mexer nelas, suba a versão do plugin; ver Regras).
 
 Descrições das tools são o que o Claude lê para escolher a tool: escreva em pt-BR, diga unidades (R$, kWh,
 fração) e de onde vêm os ids.
@@ -39,6 +39,8 @@ fração) e de onde vêm os ids.
 - Nunca escrever no stdout (`console.log`): é o canal do protocolo MCP. Use `console.error`. O eslint bloqueia.
 - Somente leitura: nenhuma tool altera dados na app.
 - Tools não fazem `fetch` direto; tudo passa por `services/jrenergy-api.ts`.
+- Mexeu em qualquer arquivo de `plugin/`? Suba o `version` em `plugin/.claude-plugin/plugin.json` no mesmo PR
+  (patch para texto/ajuste, minor para skill ou relatório novo). Sem isso a equipe não recebe a atualização.
 
 ## Plugin de relatórios
 
