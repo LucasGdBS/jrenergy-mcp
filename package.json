@@ -1,0 +1,30 @@
+{
+  "name": "jrenergy-mcp",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Extensão do Claude Desktop para consultar o sistema JrEnergy (somente leitura)",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node24 --format=esm --outfile=server/index.js --define:__VERSION__=\\\"$npm_package_version\\\"",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint",
+    "test": "vitest run",
+    "pack": "npm run build && mcpb pack . jrenergy.mcpb"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "^2.1.2",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^4.1.12"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "manifest_version": "0.3",
+  "name": "jrenergy",
+  "display_name": "JrEnergy",
+  "version": "0.0.0",
+  "description": "Consulte faturas, clientes, geração das usinas e saldos de crédito da JrEnergy (somente leitura).",
+  "author": { "name": "JrEnergy" },
+  "repository": { "type": "git", "url": "https://github.com/LucasGdBS/jrenergy-mcp" },
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"],
+      "env": { "JRENERGY_TOKEN": "${user_config.api_token}" }
+    }
+  },
+  "tools": [
+    { "name": "search_customers", "description": "Busca clientes por nome, CPF/CNPJ ou unidade consumidora" },
+    { "name": "get_customer", "description": "Dados cadastrais e contratos de um cliente" },
+    { "name": "list_invoices", "description": "Faturas por mês, status, cliente ou usina" },
+    { "name": "get_plant_generation", "description": "Histórico de geração das usinas" },
+    { "name": "get_period_summary", "description": "Faturamento e créditos de um período" },
+    { "name": "get_customer_credit_balance", "description": "Saldo de créditos (kWh) de um cliente" }
+  ],
+  "user_config": {
+    "api_token": {
+      "type": "string",
+      "title": "Token MCP",
+      "description": "Gerado na aba MCP do sistema JrEnergy",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": { "platforms": ["win32", "darwin"] }
+}

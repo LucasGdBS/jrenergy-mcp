@@ -1,0 +1,11 @@
+src/
+node_modules/
+*.test.ts
+.github/
+coverage/
+scripts/
+*.mcpb
+tsconfig.json
+eslint.config.js
+package-lock.json
+.superpowers/
