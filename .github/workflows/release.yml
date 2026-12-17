@@ -16,6 +16,9 @@ jobs:
   release:
     name: Build and publish jrenergy.mcpb
     runs-on: ubuntu-latest
+    environment: production
+    env:
+      API_URL: ${{ vars.API_URL }}
     steps:
       - uses: actions/checkout@v6.0.2
         with:

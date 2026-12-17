@@ -10,6 +10,8 @@ jobs:
   check:
     name: Lint, typecheck, tests + smoke
     runs-on: ubuntu-latest
+    env:
+      API_URL: http://localhost:3000 # smoke never calls the API
     steps:
       - uses: actions/checkout@v6.0.2
       - uses: actions/setup-node@v6.4.0
@@ -23,8 +25,23 @@ jobs:
       - run: npm run build
       - run: node scripts/smoke.mjs
       - run: npx mcpb validate manifest.json
-      # Test build pointing at jrenergy-dev: download it from the run's Artifacts and drag it into Claude Desktop.
-      - run: npm run pack:dev
+
+  dev-mcpb:
+    name: Test .mcpb (jrenergy-dev)
+    needs: check
+    runs-on: ubuntu-latest
+    environment: development
+    env:
+      API_URL: ${{ vars.API_URL }}
+    steps:
+      - uses: actions/checkout@v6.0.2
+      - uses: actions/setup-node@v6.4.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Download it from the run's Artifacts and drag it into Claude Desktop.
+      - run: npm run build && npx mcpb pack . jrenergy-dev.mcpb
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: jrenergy-dev-mcpb

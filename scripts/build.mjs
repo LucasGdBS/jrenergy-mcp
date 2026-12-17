@@ -1,8 +1,13 @@
-// Usage: node scripts/build.mjs [apiUrl] — bakes the API URL into server/index.js (default: prod).
+// Usage: API_URL=<url> node scripts/build.mjs (or pass the URL as the first argument).
+// The URL is baked into server/index.js; CI takes it from the GitHub Environment variable API_URL.
 import { build } from "esbuild"
 import { readFileSync } from "node:fs"
 
-const apiUrl = process.argv[2] ?? "https://jrenergy-prod.vercel.app"
+const apiUrl = (process.argv[2] ?? process.env.API_URL ?? "").replace(/\/+$/, "")
+if (!/^https?:\/\/\S+$/.test(apiUrl)) {
+  console.error("build: informe a URL da API — API_URL=https://... npm run build (ou node scripts/build.mjs <url>)")
+  process.exit(1)
+}
 const { version } = JSON.parse(readFileSync("package.json", "utf8"))
 
 await build({
