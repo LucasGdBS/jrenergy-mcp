@@ -35,7 +35,20 @@ fração) e de onde vêm os ids.
 - Nunca escrever no stdout (`console.log`): é o canal do protocolo MCP. Use `console.error`. O eslint bloqueia.
 - Somente leitura: nenhuma tool altera dados na app.
 - Tools não fazem `fetch` direto; tudo passa por `services/jrenergy-api.ts`.
-- Branches saem da `develop` e voltam por PR para `develop`.
+
+## Gitflow
+
+- `main` e `develop` são protegidas: sem push direto e sem force push. Tudo entra por PR.
+- Trabalho novo: branch a partir da `develop` → PR para `develop`. Nunca abrir PR de feature direto para a `main`.
+- Todo PR roda o CI (lint, typecheck, testes, build, smoke, `mcpb validate`) e gera um `.mcpb` apontando pro
+  ambiente de dev (artifact `jrenergy-dev-mcpb` no run do Actions) para testar no Claude Desktop.
+- Release: PR `develop → main` (o `pr-rules.yml` só aceita a `develop` como origem). O título tem que começar
+  com `[Patch]`, `[Minor]` ou `[Major]`, ex.: `[Minor] release: invoice tools`.
+- O merge na `main` dispara o `release.yml`: calcula a próxima tag `vX.Y.Z` pelo prefixo do título, builda
+  contra a API de produção e publica o `jrenergy.mcpb` na GitHub Release.
+- A versão só existe na tag/build: `package.json` e `manifest.json` ficam em `0.0.0` no repo. Não altere a
+  versão à mão. Builds `0.0.0` não checam atualização.
+- URL da API vem da variável `API_URL` dos GitHub Environments: `production` (Release) e `development` (PRs).
 
 ## Comandos
 
