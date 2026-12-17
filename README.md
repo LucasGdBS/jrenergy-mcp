@@ -3,6 +3,22 @@
 Consulte o sistema da JrEnergy conversando com o Claude: faturas em aberto, faturamento do período,
 geração das usinas, dados e saldo de créditos dos clientes. **Somente leitura**: a extensão não altera nada.
 
+## Ferramentas
+
+Todas são somente leitura e chamam os endpoints `/api/mcp/*` da app com o token do admin.
+
+| Tool | Para quê | Parâmetros | Endpoint |
+| --- | --- | --- | --- |
+| `search_customers` | Achar um cliente pelo nome, CPF/CNPJ ou UC; devolve os ids usados pelas outras tools (até 10) | `query` | `GET /api/mcp/customers?q=` |
+| `get_customer` | Dados cadastrais e contratos: UC, usina, endereço, desconto, % de crédito vigente | `customerId` | `GET /api/mcp/customers/{id}` |
+| `list_invoices` | Faturas por mês/status/cliente/usina, com vencimento, valores e data de envio do e-mail (`sentAt`). Padrão: em aberto | `month`, `year`, `status` (`OPEN`·`PENDING`·`SENT`·`PAID`·`ALL`), `customerId`, `plantId` | `GET /api/mcp/invoices` |
+| `get_plant_generation` | kWh injetados por usina, mês a mês, e o total | `from`, `to` (AAAA-MM), `plantId` | `GET /api/mcp/generation` |
+| `get_period_summary` | Faturamento emitido e recebido (receita da JrEnergy), kWh gerados e consumidos, faturas por status | `from`, `to` | `GET /api/mcp/summary` |
+| `get_customer_credit_balance` | Saldo de créditos (kWh) por contrato, mês a mês | `customerId`, `from`, `to` | `GET /api/mcp/customers/{id}/credit-balance` |
+
+Período padrão: últimos 12 meses até o mês atual. Listas têm no máximo 50 linhas (`total` e `omitted` dizem quantas
+existem e quantas ficaram de fora).
+
 ## Instalar
 
 1. No sistema JrEnergy, abra a aba **MCP** e clique em **Gerar token**. Copie o token.
@@ -28,6 +44,9 @@ JRENERGY_API_URL=http://localhost:3000 JRENERGY_TOKEN=jre_... npx @modelcontextp
 
 - `npm test` — testes (Vitest)
 - `npm run pack` — gera `jrenergy.mcpb`
-- Release: crie a tag `vX.Y.Z`; o GitHub Actions publica o `.mcpb` na Release.
+- Fluxo: branches de feature saem da `develop` e voltam por PR. Só a `develop` entra na `main`, e o título do PR
+  `develop → main` precisa começar com `[Patch]`, `[Minor]` ou `[Major]`.
+- Release: o merge na `main` cria a tag `vX.Y.Z` (bump pelo prefixo do título do PR) e publica o `jrenergy.mcpb`
+  na Release. `main` e `develop` são protegidas: sem push direto e sem force push.
 
 Nunca use `console.log` no servidor: o stdout é o canal do protocolo MCP. Use `console.error`.
