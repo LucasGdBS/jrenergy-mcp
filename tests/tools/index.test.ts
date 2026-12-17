@@ -48,6 +48,8 @@ describe("tools", () => {
     await client.callTool({ name: "get_plant_generation", arguments: { from: "2026-01" } })
     await client.callTool({ name: "get_period_summary", arguments: {} })
     await client.callTool({ name: "get_customer_credit_balance", arguments: { customerId: id, to: "2026-06" } })
+    const page = { from: "2025-12", to: "2026-11", offset: 50, customerId: id, status: "ALL" }
+    await client.callTool({ name: "list_invoices", arguments: page })
     const calls = vi.mocked(api.get).mock.calls
     expect(calls[0]).toEqual(["/api/mcp/customers", { q: "joão" }])
     expect(calls[1]).toEqual([`/api/mcp/customers/${id}`])
@@ -56,6 +58,14 @@ describe("tools", () => {
     expect(calls[3]).toEqual(["/api/mcp/generation", { from: "2026-01", to: undefined, plantId: undefined }])
     expect(calls[4]).toEqual(["/api/mcp/summary", { from: undefined, to: undefined }])
     expect(calls[5]).toEqual([`/api/mcp/customers/${id}/credit-balance`, { from: undefined, to: "2026-06" }])
+    expect(calls[6]).toEqual(["/api/mcp/invoices", page])
+  })
+
+  it("list_invoices rejects a bad offset or period without calling the API", async () => {
+    const { api, client } = await connect()
+    for (const args of [{ offset: -1 }, { offset: 1.5 }, { from: "2026-13" }])
+      expect((await client.callTool({ name: "list_invoices", arguments: args })).isError).toBe(true)
+    expect(api.get).not.toHaveBeenCalled()
   })
 
   it("appends the update notice to every result", async () => {

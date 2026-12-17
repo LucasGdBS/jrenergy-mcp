@@ -16,6 +16,5 @@ export const yearMonth = z
   .describe("Mês no formato AAAA-MM, ex.: 2026-03")
 export const PERIOD =
   "Período: `from`/`to` em AAAA-MM, ambos opcionais; o padrão são os últimos 12 meses até o mês atual."
-export const LISTS = "Listas trazem no máximo 50 linhas; `total` é o total real e `omitted` quantas ficaram de fora."
 export const IDS = "O customerId vem de search_customers."
 export const readOnly = { readOnlyHint: true, openWorldHint: false }

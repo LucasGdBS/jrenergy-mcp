@@ -11,13 +11,14 @@ Todas são somente leitura e chamam os endpoints `/api/mcp/*` da app com o token
 | --- | --- | --- | --- |
 | `search_customers` | Achar um cliente pelo nome, CPF/CNPJ ou UC; devolve os ids usados pelas outras tools (até 10) | `query` | `GET /api/mcp/customers?q=` |
 | `get_customer` | Dados cadastrais e contratos: UC, usina, endereço, desconto, % de crédito vigente | `customerId` | `GET /api/mcp/customers/{id}` |
-| `list_invoices` | Faturas por mês/status/cliente/usina, com vencimento, valores e data de envio do e-mail (`sentAt`). Padrão: em aberto | `month`, `year`, `status` (`OPEN`·`PENDING`·`SENT`·`PAID`·`ALL`), `customerId`, `plantId` | `GET /api/mcp/invoices` |
+| `list_invoices` | Faturas por período/status/cliente/usina, com vencimento, valores (JrEnergy, Neoenergia, desconto, kWh compensados) e data de envio do e-mail (`sentAt`). Padrão: em aberto. Paginada por `nextOffset` | `from`, `to` (AAAA-MM) ou `month`, `year`; `status` (`OPEN`·`PENDING`·`SENT`·`PAID`·`ALL`), `customerId`, `plantId`, `offset` | `GET /api/mcp/invoices` |
 | `get_plant_generation` | kWh injetados por usina, mês a mês, e o total | `from`, `to` (AAAA-MM), `plantId` | `GET /api/mcp/generation` |
 | `get_period_summary` | Faturamento emitido e recebido (receita da JrEnergy), kWh gerados e consumidos, faturas por status | `from`, `to` | `GET /api/mcp/summary` |
 | `get_customer_credit_balance` | Saldo de créditos (kWh) por contrato, mês a mês | `customerId`, `from`, `to` | `GET /api/mcp/customers/{id}/credit-balance` |
 
-Período padrão: últimos 12 meses até o mês atual. Listas têm no máximo 50 linhas (`total` e `omitted` dizem quantas
-existem e quantas ficaram de fora).
+Período padrão: últimos 12 meses até o mês atual (exceto `list_invoices`, que sem período não filtra por data).
+Listas têm no máximo 50 linhas (`total` e `omitted` dizem quantas existem e quantas ficaram de fora); em `list_invoices`,
+`nextOffset` dá a próxima página.
 
 ## Instalar
 
