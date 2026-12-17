@@ -1,7 +1,7 @@
 # jrenergy-mcp
 
 Extensão do Claude Desktop (`.mcpb`) com um servidor MCP stdio, **somente leitura**, que consulta os endpoints
-`/api/mcp/*` da app JrEnergy. Uso, instalação e fluxo de release: ver `README.md`.
+`/api/mcp/*` da app JrEnergy, e um plugin (`plugin/`) com skills que usam essas tools para relatórios e setup. Uso, instalação e fluxo de release: ver `README.md`.
 
 ## Onde fica cada coisa
 
@@ -18,6 +18,9 @@ Extensão do Claude Desktop (`.mcpb`) com um servidor MCP stdio, **somente leitu
 | `tests/` | Espelha `src/` (Vitest). |
 | `scripts/build.mjs` | esbuild → `server/index.js`, injetando versão e URL da API. |
 | `scripts/smoke.mjs` | Sobe o build e confere `initialize` + `tools/list` e stdout limpo. |
+| `.claude-plugin/marketplace.json` | Faz do repo um marketplace; aponta para `plugin/`. |
+| `plugin/` | Plugin `jrenergy-relatorios`: só skills em Markdown (`relatorios-jrenergy`, `setup-jrenergy`), sem servidor. |
+| `tests/plugin/` | Confere que toda tool citada nas skills existe e que o marketplace aponta para o plugin. |
 
 ## Adicionar ou mudar uma tool
 
@@ -25,7 +28,8 @@ Extensão do Claude Desktop (`.mcpb`) com um servidor MCP stdio, **somente leitu
    (`annotations: readOnly`, resposta via `withNotice(api.get(...))`).
 2. Adicionar em `TOOLS` (`src/tools/index.ts`).
 3. Atualizar junto: `NAMES` e o teste de endpoint em `tests/tools/index.test.ts`, `EXPECTED_TOOLS` em
-   `scripts/smoke.mjs`, a lista `tools` do `manifest.json` e a tabela de ferramentas do `README.md`.
+   `scripts/smoke.mjs`, a lista `tools` do `manifest.json`, a tabela de ferramentas do `README.md` e as skills em
+   `plugin/skills/` que citam a tool.
 
 Descrições das tools são o que o Claude lê para escolher a tool: escreva em pt-BR, diga unidades (R$, kWh,
 fração) e de onde vêm os ids.
@@ -35,6 +39,17 @@ fração) e de onde vêm os ids.
 - Nunca escrever no stdout (`console.log`): é o canal do protocolo MCP. Use `console.error`. O eslint bloqueia.
 - Somente leitura: nenhuma tool altera dados na app.
 - Tools não fazem `fetch` direto; tudo passa por `services/jrenergy-api.ts`.
+
+## Plugin de relatórios
+
+- Público: equipe administrativa e CEO da JrEnergy, no Claude Desktop, sem conhecimento técnico. As skills falam pt-BR
+  simples; nada de "MCP", "offset" ou nomes de campos nas mensagens ao usuário.
+- O servidor fica só no `.mcpb` (o token mora lá). O plugin não declara servidor MCP.
+- Nas skills, nome de tool vai sempre entre crases em snake_case (`list_invoices`), e nada mais entre crases usa
+  snake_case: o teste em `tests/plugin/` depende disso.
+- Mudou instalação, token ou atualização no `README.md`? Mude junto `plugin/skills/setup-jrenergy/SKILL.md`.
+- `plugin.json` não tem `version`: o marketplace lê a `main`, então mudanças nas skills chegam à equipe no merge da
+  release.
 
 ## Gitflow
 

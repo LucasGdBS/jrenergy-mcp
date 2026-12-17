@@ -21,7 +21,19 @@ Período padrão: últimos 12 meses até o mês atual (exceto `list_invoices`, q
 Listas têm no máximo 50 linhas (`total` e `omitted` dizem quantas existem e quantas ficaram de fora); em `list_invoices`,
 `nextOffset` dá a próxima página.
 
-## Instalar
+## Instalar o plugin de relatórios (recomendado)
+
+O plugin ensina o Claude a montar relatórios de auditoria em Excel (fechamento do mês, cobrança, extrato do cliente,
+geração das usinas) e a instalar a extensão com você, passo a passo.
+
+1. No Claude Desktop, abra a tela de plugins, escolha **adicionar marketplace** e cole
+   `https://github.com/LucasGdBS/jrenergy-mcp`.
+2. Instale o plugin **jrenergy-relatorios**.
+3. Num chat novo, diga **"me ajuda a configurar a JrEnergy"**. O Claude guia a instalação da extensão, o token e a
+   criação de arquivos.
+4. Pronto. Peça, por exemplo: "faz o fechamento de novembro em Excel".
+
+## Instalar só a extensão
 
 1. No sistema JrEnergy, abra a aba **MCP** e clique em **Gerar token**. Copie o token.
 2. Clique em **Baixar extensão** (ou baixe [jrenergy.mcpb](https://github.com/LucasGdBS/jrenergy-mcp/releases/latest/download/jrenergy.mcpb)).
