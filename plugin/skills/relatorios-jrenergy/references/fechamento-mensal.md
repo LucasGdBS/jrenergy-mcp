@@ -28,4 +28,6 @@ Mostra o resultado de um mês: faturamento, quanto já entrou, geração e as fa
 
 - A soma de jrAmount das faturas é igual a revenue.issued do resumo.
 - A contagem de faturas por status nas linhas é igual à do resumo (invoices).
+- O kWh gerado do resumo soma todas as usinas, mas a aba Geração mostra só as ativas. Se a soma da aba for menor,
+  explique no Resumo que a diferença vem de usinas desativadas que geraram no mês.
 - As conferências gerais da seção 4 do SKILL.md.

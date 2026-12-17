@@ -49,6 +49,7 @@ Se o pedido não se encaixar em nenhum deles, responda com as ferramentas normal
 
 - `list_invoices` devolve no máximo 50 linhas por chamada. Enquanto `nextOffset` não for null, chame de novo com
   offset = nextOffset. Nunca entregue uma página como se fosse a lista completa.
+- Compare sempre arredondando: R$ em centavos (0,01) e kWh em 0,001. Diferenças menores que isso não são divergência.
 - Some `jrAmount` e `totalAmount` de todas as linhas e compare com `totals`. Se não bater, mostre a diferença no
   Resumo. Não esconda.
 - Nas faturas GDI, confira linha a linha se totalAmount = jrAmount + distributorAmount, e liste as que não batem.

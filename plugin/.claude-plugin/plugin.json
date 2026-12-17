@@ -1,4 +1,5 @@
 {
   "name": "jrenergy-relatorios",
+  "version": "0.1.0",
   "description": "Relatórios de auditoria da JrEnergy em Excel: fechamento do mês, cobrança, extrato do cliente e geração das usinas. Também ajuda a instalar e configurar a extensão JrEnergy."
 }

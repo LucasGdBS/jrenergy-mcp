@@ -20,7 +20,7 @@ describe("plugin", () => {
     const tools = toolNames()
     const files = readdirSync(SKILLS, { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".md"))
     const cited = files.flatMap((f) =>
-      [...readFileSync(join(SKILLS, f), "utf8").matchAll(/`([a-z]+(?:_[a-z]+)+)`/g)].map((m) => `${f}: ${m[1]}`),
+      [...readFileSync(join(SKILLS, f), "utf8").matchAll(/\b((?:get|list|search)_[a-z_]+)\b/g)].map((m) => `${f}: ${m[1]}`),
     )
     expect(cited.length).toBeGreaterThan(0)
     expect(cited.filter((c) => !tools.includes(c.split(": ")[1]))).toEqual([])
@@ -39,6 +39,7 @@ describe("plugin", () => {
     const plugin = readJson("plugin/.claude-plugin/plugin.json")
     expect(market.plugins[0].source).toBe("./plugin")
     expect(market.plugins[0].name).toBe(plugin.name)
-    expect(plugin).not.toHaveProperty("version")
+    // Claude only offers an update when this version changes (CI checks the bump).
+    expect(plugin.version).toMatch(/^\d+\.\d+\.\d+$/)
   })
 })

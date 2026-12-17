@@ -8,7 +8,8 @@ Tudo opcional: mês ou período, usina ou cliente. Sem filtro, traga tudo o que 
 
 - Cliente citado pelo nome: use `search_customers` primeiro, como no extrato do cliente (se houver mais de um
   resultado, pergunte qual).
-- Usina citada pelo nome: descubra o id com `get_plant_generation` sem plantId.
+- Usina citada pelo nome: traga as faturas sem plantId e fique só com as linhas cuja usina (plant) tem esse nome.
+  Assim também funciona para usinas desativadas que ainda têm faturas em aberto.
 
 ## Chamada
 

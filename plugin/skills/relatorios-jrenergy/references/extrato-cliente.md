@@ -29,7 +29,8 @@ Chame `search_customers` com o que a pessoa informou.
 - **Faturas**: uma linha por fatura, em ordem de mês de referência, com UC, mês de referência, vencimento, status,
   enviada em, valor total, JrEnergy, Neoenergia, desconto, kWh compensados e tipo (GDI ou GDII).
 - **Créditos**: por UC e mês, o saldo inicial, os kWh recebidos da usina (injectedKwh), os kWh usados (usedKwh) e o
-  saldo final; mais uma linha com o saldo atual de cada UC (currentBalanceKwh).
+  saldo final; mais uma linha com o saldo no fim do período de cada UC (currentBalanceKwh). Só chame de "saldo
+  atual" se o período terminar no mês atual.
 - **Fonte**: conforme o padrão.
 
 ## Avisos

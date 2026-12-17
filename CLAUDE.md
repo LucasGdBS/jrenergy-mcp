@@ -20,7 +20,7 @@ Extensão do Claude Desktop (`.mcpb`) com um servidor MCP stdio, **somente leitu
 | `scripts/smoke.mjs` | Sobe o build e confere `initialize` + `tools/list` e stdout limpo. |
 | `.claude-plugin/marketplace.json` | Faz do repo um marketplace; aponta para `plugin/`. |
 | `plugin/` | Plugin `jrenergy-relatorios`: só skills em Markdown (`relatorios-jrenergy`, `setup-jrenergy`), sem servidor. |
-| `tests/plugin/` | Confere que toda tool citada nas skills existe e que o marketplace aponta para o plugin. |
+| `tests/plugin/` | Confere que toda tool citada nas skills existe, que o marketplace aponta para o plugin e que ele tem versão. |
 
 ## Adicionar ou mudar uma tool
 
@@ -45,11 +45,12 @@ fração) e de onde vêm os ids.
 - Público: equipe administrativa e CEO da JrEnergy, no Claude Desktop, sem conhecimento técnico. As skills falam pt-BR
   simples; nada de "MCP", "offset" ou nomes de campos nas mensagens ao usuário.
 - O servidor fica só no `.mcpb` (o token mora lá). O plugin não declara servidor MCP.
-- Nas skills, nome de tool vai sempre entre crases em snake_case (`list_invoices`), e nada mais entre crases usa
-  snake_case: o teste em `tests/plugin/` depende disso.
+- Todo nome no formato `get_*`, `list_*` ou `search_*` nas skills tem de ser uma tool que existe: o teste em
+  `tests/plugin/` confere.
 - Mudou instalação, token ou atualização no `README.md`? Mude junto `plugin/skills/setup-jrenergy/SKILL.md`.
-- `plugin.json` não tem `version`: o marketplace lê a `main`, então mudanças nas skills chegam à equipe no merge da
-  release.
+- Mudou algo em `plugin/`? Suba o `version` de `plugin/.claude-plugin/plugin.json` (semver): é por ele que o Claude
+  sabe que há atualização. O CI (`plugin-version`) falha se esquecer. É a única versão mantida à mão no repo; o
+  marketplace lê a `main`, então a atualização chega à equipe no merge da release.
 
 ## Gitflow
 
@@ -61,7 +62,8 @@ fração) e de onde vêm os ids.
   com `[Patch]`, `[Minor]` ou `[Major]`, ex.: `[Minor] release: invoice tools`.
 - O merge na `main` dispara o `release.yml`: calcula a próxima tag `vX.Y.Z` pelo prefixo do título, builda
   contra a API de produção e publica o `jrenergy.mcpb` na GitHub Release.
-- A versão só existe na tag/build: `package.json` e `manifest.json` ficam em `0.0.0` no repo. Não altere a
+- A versão da extensão só existe na tag/build: `package.json` e `manifest.json` ficam em `0.0.0` no repo (o plugin é a
+  exceção, ver acima). Não altere a
   versão à mão. Builds `0.0.0` não checam atualização.
 - URL da API vem da variável `API_URL` dos GitHub Environments: `production` (Release) e `development` (PRs).
 
