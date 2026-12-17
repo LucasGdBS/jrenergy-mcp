@@ -5,21 +5,35 @@ geração das usinas, dados e saldo de créditos dos clientes. **Somente leitura
 
 ## Ferramentas
 
-Todas são somente leitura e chamam os endpoints `/api/mcp/*` da app com o token do admin.
+Todas são somente leitura e, exceto `get_extension_version`, chamam os endpoints `/api/mcp/*` da app com o token do admin.
 
 | Tool | Para quê | Parâmetros | Endpoint |
 | --- | --- | --- | --- |
 | `search_customers` | Achar um cliente pelo nome, CPF/CNPJ ou UC; devolve os ids usados pelas outras tools (até 10) | `query` | `GET /api/mcp/customers?q=` |
 | `get_customer` | Dados cadastrais e contratos: UC, usina, endereço, desconto, % de crédito vigente | `customerId` | `GET /api/mcp/customers/{id}` |
-| `list_invoices` | Faturas por mês/status/cliente/usina, com vencimento, valores e data de envio do e-mail (`sentAt`). Padrão: em aberto | `month`, `year`, `status` (`OPEN`·`PENDING`·`SENT`·`PAID`·`ALL`), `customerId`, `plantId` | `GET /api/mcp/invoices` |
+| `list_invoices` | Faturas por período/status/cliente/usina, com vencimento, valores (JrEnergy, Neoenergia, desconto, kWh compensados) e data de envio do e-mail (`sentAt`). Padrão: em aberto. Paginada por `nextOffset` | `from`, `to` (AAAA-MM) ou `month`, `year`; `status` (`OPEN`·`PENDING`·`SENT`·`PAID`·`ALL`), `customerId`, `plantId`, `offset` | `GET /api/mcp/invoices` |
 | `get_plant_generation` | kWh injetados por usina, mês a mês, e o total | `from`, `to` (AAAA-MM), `plantId` | `GET /api/mcp/generation` |
 | `get_period_summary` | Faturamento emitido e recebido (receita da JrEnergy), kWh gerados e consumidos, faturas por status | `from`, `to` | `GET /api/mcp/summary` |
 | `get_customer_credit_balance` | Saldo de créditos (kWh) por contrato, mês a mês | `customerId`, `from`, `to` | `GET /api/mcp/customers/{id}/credit-balance` |
+| `get_extension_version` | Versão instalada e aviso de versão nova; funciona sem token (diagnóstico) | — | nenhum |
 
-Período padrão: últimos 12 meses até o mês atual. Listas têm no máximo 50 linhas (`total` e `omitted` dizem quantas
-existem e quantas ficaram de fora).
+Período padrão: últimos 12 meses até o mês atual (exceto `list_invoices`, que sem período não filtra por data).
+Listas têm no máximo 50 linhas (`total` e `omitted` dizem quantas existem e quantas ficaram de fora); em `list_invoices`,
+`nextOffset` dá a próxima página.
 
-## Instalar
+## Instalar o plugin de relatórios (recomendado)
+
+O plugin ensina o Claude a montar relatórios de auditoria em Excel (fechamento do mês, cobrança, extrato do cliente,
+geração das usinas) e a instalar a extensão com você, passo a passo.
+
+1. No Claude Desktop, abra a tela de plugins, escolha **adicionar marketplace** e cole
+   `https://github.com/LucasGdBS/jrenergy-mcp`.
+2. Instale o plugin **jrenergy-relatorios**.
+3. Num chat novo, diga **"me ajuda a configurar a JrEnergy"**. O Claude guia a instalação da extensão, o token e a
+   criação de arquivos.
+4. Pronto. Peça, por exemplo: "faz o fechamento de novembro em Excel".
+
+## Instalar só a extensão
 
 1. No sistema JrEnergy, abra a aba **MCP** e clique em **Gerar token**. Copie o token.
 2. Clique em **Baixar extensão** (ou baixe [jrenergy.mcpb](https://github.com/LucasGdBS/jrenergy-mcp/releases/latest/download/jrenergy.mcpb)).

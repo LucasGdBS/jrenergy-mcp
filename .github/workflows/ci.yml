@@ -26,6 +26,27 @@ jobs:
       - run: node scripts/smoke.mjs
       - run: npx mcpb validate manifest.json
 
+  plugin-version:
+    name: Plugin version bumped
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6.0.2
+        with:
+          fetch-depth: 0
+      # Claude only offers the plugin update to the team when plugin.json's version changes.
+      - name: plugin/ changed → plugin.json version changed
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git diff --quiet "$BASE"...HEAD -- plugin/ && exit 0
+          old=$(git show "$BASE:plugin/.claude-plugin/plugin.json" 2>/dev/null | jq -r .version || true)
+          new=$(jq -r .version plugin/.claude-plugin/plugin.json)
+          if [ "$old" = "$new" ]; then
+            echo "::error::plugin/ changed but plugin/.claude-plugin/plugin.json is still $new. Bump the version so the team gets the update."
+            exit 1
+          fi
+
   dev-mcpb:
     name: Test .mcpb (jrenergy-dev)
     needs: check

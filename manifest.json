@@ -22,7 +22,8 @@
     { "name": "list_invoices", "description": "Faturas por mês, status, cliente ou usina" },
     { "name": "get_plant_generation", "description": "Histórico de geração das usinas" },
     { "name": "get_period_summary", "description": "Faturamento e créditos de um período" },
-    { "name": "get_customer_credit_balance", "description": "Saldo de créditos (kWh) de um cliente" }
+    { "name": "get_customer_credit_balance", "description": "Saldo de créditos (kWh) de um cliente" },
+    { "name": "get_extension_version", "description": "Versão instalada da extensão e aviso de atualização" }
   ],
   "user_config": {
     "api_token": {

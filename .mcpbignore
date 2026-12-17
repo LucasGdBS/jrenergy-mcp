@@ -10,3 +10,6 @@ eslint.config.js
 package-lock.json
 .superpowers/
 CLAUDE.md
+plugin/
+.claude-plugin/
+docs/

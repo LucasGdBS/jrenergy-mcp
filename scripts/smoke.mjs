@@ -2,7 +2,7 @@
 // with 6 tools and nothing else on stdout (a stray console.log breaks the protocol).
 import { spawn } from "node:child_process"
 
-const EXPECTED_TOOLS = 6
+const EXPECTED_TOOLS = 7
 const child = spawn(process.execPath, ["server/index.js"], {
   env: { ...process.env, JRENERGY_TOKEN: "" },
   stdio: ["pipe", "pipe", "inherit"],
