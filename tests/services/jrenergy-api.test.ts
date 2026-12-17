@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest"
-import { createApi } from "./api.js"
+import { createApi } from "../../src/services/jrenergy-api.js"
 
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } })
