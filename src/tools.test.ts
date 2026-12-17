@@ -1,0 +1,69 @@
+import { describe, expect, it, vi } from "vitest"
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
+import { Client } from "@modelcontextprotocol/sdk/client/index.js"
+import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js"
+import { registerTools } from "./tools.js"
+import type { Api } from "./api.js"
+
+const NAMES = [
+  "search_customers",
+  "get_customer",
+  "list_invoices",
+  "get_plant_generation",
+  "get_period_summary",
+  "get_customer_credit_balance",
+]
+
+async function connect(notice: string | null = null) {
+  const api: Api = { get: vi.fn().mockResolvedValue({ content: [{ type: "text", text: "{}" }] }) }
+  const server = new McpServer({ name: "t", version: "0" })
+  registerTools(server, api, () => notice)
+  const [a, b] = InMemoryTransport.createLinkedPair()
+  const client = new Client({ name: "c", version: "0" })
+  await Promise.all([server.connect(a), client.connect(b)])
+  return { api, client }
+}
+
+describe("tools", () => {
+  it("lists the 6 read-only tools", async () => {
+    const { client } = await connect()
+    const { tools } = await client.listTools()
+    expect(tools.map((t) => t.name).sort()).toEqual([...NAMES].sort())
+    for (const t of tools) expect(t.annotations?.readOnlyHint).toBe(true)
+  })
+
+  it("rejects invalid input without calling the API", async () => {
+    const { api, client } = await connect()
+    const res = await client.callTool({ name: "get_customer", arguments: { customerId: "x" } })
+    expect(res.isError).toBe(true)
+    expect(api.get).not.toHaveBeenCalled()
+  })
+
+  it("maps each tool to its endpoint", async () => {
+    const { api, client } = await connect()
+    const id = "0d9069e0-3d0e-47e6-a583-3448e4e0ff1d"
+    await client.callTool({ name: "search_customers", arguments: { query: "joão" } })
+    await client.callTool({ name: "get_customer", arguments: { customerId: id } })
+    await client.callTool({ name: "list_invoices", arguments: { month: 3, year: 2026 } })
+    await client.callTool({ name: "get_plant_generation", arguments: { from: "2026-01" } })
+    await client.callTool({ name: "get_period_summary", arguments: {} })
+    await client.callTool({ name: "get_customer_credit_balance", arguments: { customerId: id, to: "2026-06" } })
+    const calls = vi.mocked(api.get).mock.calls
+    expect(calls[0]).toEqual(["/api/mcp/customers", { q: "joão" }])
+    expect(calls[1]).toEqual([`/api/mcp/customers/${id}`])
+    expect(calls[2][0]).toBe("/api/mcp/invoices")
+    expect(calls[2][1]).toMatchObject({ month: 3, year: 2026 })
+    expect(calls[3]).toEqual(["/api/mcp/generation", { from: "2026-01", to: undefined, plantId: undefined }])
+    expect(calls[4]).toEqual(["/api/mcp/summary", { from: undefined, to: undefined }])
+    expect(calls[5]).toEqual([`/api/mcp/customers/${id}/credit-balance`, { from: undefined, to: "2026-06" }])
+  })
+
+  it("appends the update notice to every result", async () => {
+    const { client } = await connect("⚠️ nova")
+    const res = await client.callTool({ name: "get_period_summary", arguments: {} })
+    expect(res.content).toEqual([
+      { type: "text", text: "{}" },
+      { type: "text", text: "⚠️ nova" },
+    ])
+  })
+})
